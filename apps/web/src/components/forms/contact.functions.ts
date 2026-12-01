@@ -46,13 +46,15 @@ export const submitContactFn = createServerFn({ method: 'POST' })
       },
     });
 
-    let contact = await db.query.contacts.findFirst({
-      where: {
-        id: {
-          eq: registeredEmail?.contactId,
-        },
-      },
-    });
+    let contact = registeredEmail
+      ? await db.query.contacts.findFirst({
+          where: {
+            id: {
+              eq: registeredEmail.contactId,
+            },
+          },
+        })
+      : undefined;
 
     if (!contact) {
       const [newContact] = await db
