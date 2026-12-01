@@ -16,7 +16,7 @@
   "devDependencies": {
     "@kws/config": "*",
     "@kws/typescript": "*",
-    "@types/bun": "1.4.3"
+    "@types/bun": "1.4.5"
   },
   "peerDependencies": {
     "typescript": "^7"
