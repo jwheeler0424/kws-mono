@@ -22,6 +22,8 @@ import { NotFound } from '../components/environment/not-found';
 import { type RouterContext } from '../lib/tools';
 import appCss from '../styles/global.css?url';
 
+const GOOGLE_ANALYTICS_ID = 'GTM-K3PBT77Z';
+
 export const Route = createRootRouteWithContext<RouterContext>()({
   beforeLoad: async () => {
     const siteConfig = defineSiteConfig({
@@ -87,6 +89,22 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang='en' suppressHydrationWarning style={{ width: '100%', height: '100%' }}>
       <head>
         <HeadContent />
+        {GOOGLE_ANALYTICS_ID && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(GOOGLE_ANALYTICS_ID)});`,
+              }}
+            />
+          </>
+        )}
       </head>
       <body className='flex h-full w-full flex-col font-sans antialiased'>
         <ApplicationProvider>
