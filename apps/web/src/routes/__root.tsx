@@ -90,8 +90,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-gtag('js', new Date());`,
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());`,
           }}
         />
         <HeadContent />
