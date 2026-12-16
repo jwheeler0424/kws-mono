@@ -86,7 +86,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang='en' suppressHydrationWarning style={{ width: '100%', height: '100%' }}>
       <head>
-        <script async src='https://www.googletagmanager.com/gtm.js?id=GTM-K3PBT77Z' />
+        <script async src='https://www.googletagmanager.com/gtm.js?id=GTM-N345D4MH' />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
